@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap');
+        @keyframes fadeIn { 
+            from { opacity: 0; } to { opacity: 1; } 
+        }
+        .animate-fade-in { 
+            animation: fadeIn 0.2s ease-out forwards; 
+        }
+        #custom-alert-modal::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        body { background-color: #2d1118 !important; color: #e7e5e4 !important; transition: background-color 0.4s ease, color 0.4s ease; }
+        body .bg-main-card { background-color: #3d1822 !important; border-color: #52212d !important; }
+        body .border-main { border-color: #52212d !important; }
+        body .bg-info-box { background-color: #1f0b10 !important; border-color: #52212d !important; }
+        body .bg-btn-nav { background-color: #4d1f2b !important; border-color: #6b2c3d !important; }
+        body .bg-btn-nav:hover { background-color: #5c2534 !important; }
+        body .bg-btn-secondary { background-color: rgba(77, 31, 43, 0.4) !important; border-color: #52212d !important; }
+        body .bg-btn-secondary:hover { background-color: #4d1f2b !important; }
+        body .text-action-btn { color: #2d1118 !important; }
+        body .text-main-title { color: #ffffff !important; }
+        body.light-mode { background-color: #f5ebed !important; color: #2d1118 !important; }
+        body.light-mode .bg-main-card { background-color: #ead5d9 !important; border-color: #bfa3a7 !important; }
+        body.light-mode .border-main { border-color: #bfa3a7 !important; }
+        body.light-mode .bg-info-box { background-color: #4d1f2b !important; border-color: #6b2c3d !important; }
+        body.light-mode .bg-btn-nav { background-color: #6b2c3d !important; border-color: #85374b !important; }
+        body.light-mode .bg-btn-nav:hover { background-color: #4d1f2b !important; }
+        body.light-mode .bg-btn-secondary { background-color: rgba(107, 44, 61, 0.2) !important; border-color: #6b2c3d !important; }
+        body.light-mode .bg-btn-secondary:hover { background-color: rgba(107, 44, 61, 0.4) !important; }
+        body.light-mode .text-action-btn { color: #ffffff !important; }
+        body.light-mode .text-main-title { color: #2d1118 !important; }
+        body.light-mode #texto-pregunta { color: #2d1118 !important; }
+        body.light-mode .opcion-letra { color: #2d1118 !important; }
+        body.light-mode label { color: #4d1f2b !important; }
+        body.light-mode label:hover { color: #2d1118 !important; }
+  </style>
+  <title>Test de Selección Múltiple</title>
+</head>
+<body class="bg-[#2d1118] text-stone-200 font-sans antialiased min-h-screen flex items-center justify-center py-12 px-4">
+
+     <div class="max-w-4xl w-full bg-main-card p-8 sm:p-10 rounded-2xl shadow-2xl border border-main transition-colors duration-300 relative">
+        
+        <button id="btn-tema" class="absolute top-4 right-4 bg-btn-nav border text-white font-bold py-1.5 px-3 rounded-xl text-[10px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer z-50">
+            🌓 Tema
+        </button>
+
+        <h1 class="text-2xl font-bold text-center text-white text-main-title tracking-widest uppercase border-b border-main pb-4 mb-4 shrink-0">
+            Cuestionario sobre HTML
+        </h1>
+        
+         <div id="tarjeta-test" class="flex-1 flex flex-col justify-between min-h-0 space-y-4">
+            
+            <div class="flex justify-between items-center bg-info-box border border-main px-5 py-2.5 rounded-xl uppercase text-xs font-black tracking-wider shadow-inner shrink-0">
+                <span id="info-progreso" class="text-stone-300 light-mode:text-white"></span>
+                <span id="info-puntos" class="text-stone-300 light-mode:text-rose-200"></span>
+            </div>
+
+            <div class="shrink-0">
+                <h2 id="texto-pregunta" class="text-lg sm:text-xl font-medium text-white tracking-wide leading-snug"></h2>
+            </div>
+            
+            <div id="contenedor-opciones" class="space-y-2.5 max-w-2xl overflow-y-auto pr-1 flex-1 min-h-0"></div>
+            
+            <div class="flex justify-center pt-1 shrink-0">
+                <button id="btn-verificar" class="w-full sm:w-auto min-w-[220px] bg-white hover:bg-stone-100 text-[#2d1118] text-xs font-black uppercase tracking-wider px-8 py-3 rounded-xl transition-all shadow-xl active:scale-95 disabled:opacity-20 disabled:pointer-events-none cursor-pointer">
+                    Verificar Respuesta
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-4 border-t border-[#52212d] shrink-0">
+                <button id="btn-regresar" class="bg-[#4d1f2b] hover:bg-[#5c2534] border border-[#6b2c3d] text-white text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-xl transition-all active:scale-95 disabled:opacity-20 disabled:pointer-events-none cursor-pointer">
+                    Pregunta Anterior
+                </button>
+
+                <button id="btn-poner-luego" class="bg-[#4d1f2b]/40 hover:bg-[#4d1f2b] border border-[#52212d] text-white text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-xl transition-all active:scale-95 disabled:opacity-20 disabled:pointer-events-none cursor-pointer">
+                    Poner Luego
+                </button>
+
+                <button id="btn-omitir-pregunta" class="bg-[#4d1f2b]/40 hover:bg-[#4d1f2b] border border-[#52212d] text-white text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-xl transition-all active:scale-95 disabled:opacity-20 disabled:pointer-events-none cursor-pointer">
+                    Omitir Pregunta
+                </button>
+
+                <button id="btn-global-progreso" class="bg-[#4d1f2b] hover:bg-[#5c2534] border border-[#6b2c3d] text-white text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-xl transition-all cursor-pointer">
+                    Ver Progreso
+                </button>
+            </div>
+
+            <div class="flex justify-center pt-2 border-t border-[#52212d]/20 shrink-0">
+                <button id="btn-global-reiniciar" class="text-stone-400 hover:text-white text-[11px] font-medium uppercase tracking-widest bg-transparent hover:bg-rose-950/20 px-4 py-1.5 rounded-lg transition-all cursor-pointer">
+                    ✕ Reiniciar Sesión
+                </button>
+            </div>
+        </div>
+
+        <div id="contenedor-progreso-vivo" class="hidden mt-4 p-4 bg-[#1f0b10] rounded-2xl border border-[#52212d] overflow-y-auto max-h-[150px]"></div>
+        <div id="resultado-final-container" class="hidden mt-4 overflow-y-auto flex-1"></div>
+    </div>
+
+    <dialog id="custom-alert-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#3d1822] rounded-2xl border-2 border-[#52212d] shadow-2xl max-w-xl w-full p-8 animate-fade-in outline-none m-0">
+        <h3 id="custom-alert-titulo" class="text-2xl font-black mb-3 tracking-wide text-white"></h3>
+        
+        <p id="custom-alert-mensaje" class="text-base text-stone-200 mb-6 leading-relaxed"></p>
+        
+        <div id="custom-alert-justificacion-box" class="hidden bg-[#1f0b10] p-5 rounded-xl border border-[#52212d] mb-6 text-sm text-stone-300 italic leading-relaxed shadow-inner"></div>
+        
+        <form method="dialog" class="flex justify-end gap-3">
+           <button id="custom-alert-cancel" value="cancel" class="hidden px-5 py-2.5 border border-[#52212d] text-stone-300 font-bold rounded-xl text-xs uppercase tracking-wider hover:bg-[#4d1f2b] transition">Cancelar</button>
+           <button id="custom-alert-confirm" value="confirm" class="px-5 py-2.5 bg-white text-[#2d1118] font-black rounded-xl text-xs uppercase tracking-wider hover:bg-stone-100 transition shadow-lg">Aceptar</button>
+        </form>
+    </dialog>
+
+    <script src="./js/classPregunta.js"></script>
+    <script src="./js/datos.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
